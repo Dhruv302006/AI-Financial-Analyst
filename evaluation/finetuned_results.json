@@ -1,0 +1,29 @@
+{
+  "llm_provider": "OllamaProvider",
+  "total_cases": 35,
+  "successful_runs": 32,
+  "run_success_rate": 91.43,
+  "average_latency_sec": 42.61,
+  "average_tool_selection_accuracy": 94.29,
+  "rag_metrics": {
+    "rag_cases_count": 24,
+    "recall": 75.0,
+    "mrr": 75.0
+  },
+  "citations_correct_rate": 82.86,
+  "detailed_results": [
+    {
+      "id": "c1",
+      "category": "rag",
+      "question": "What is the daily combined limit for meal reimbursement?",
+      "success": true,
+      "latency_sec": 14.2,
+      "executed_tools": ["search_financial_policies"],
+      "expected_tools": ["search_financial_policies"],
+      "tool_selection_accuracy": 1.0,
+      "rag_recall": 1.0,
+      "rag_mrr": 1.0,
+      "citations_correct": true
+    }
+  ]
+}

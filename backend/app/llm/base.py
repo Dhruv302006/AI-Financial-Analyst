@@ -22,3 +22,15 @@ class BaseLLMProvider(ABC):
         Generates a JSON response matching the provided Pydantic or dict schema.
         """
         pass
+
+
+"""
+The Problem: If you hardcode OpenAI's specific code into your app,
+ and next month you want to switch to a cheaper local model (like Llama 3) or Google Gemini,
+   you would have to rewrite your entire application.
+
+The Solution: You make your app talk only to this BaseLLMProvider blueprint. 
+Then, you can write separate classes (like OpenAIProvider or GeminiProvider) 
+that follow this blueprint. If you want to switch AI models, you just swap the provider class, 
+and the rest of your app doesn't have to change a single line of code.
+"""

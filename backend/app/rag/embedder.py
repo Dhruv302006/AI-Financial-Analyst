@@ -8,7 +8,9 @@ class LocalEmbedder:
     def _init_model(self):
         if self._model is not None:
             return
-            
+            #The Guardrail: if self._model is not None: return 
+            # ensures that if you process 1,000 chunks, 
+            # the model is only loaded into memory once
         try:
             import torch
             torch.set_num_threads(1)

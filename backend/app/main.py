@@ -26,16 +26,9 @@ app.add_middleware(
 ACTIVE_PROVIDER_NAME = LLM_PROVIDER
 ACTIVE_OLLAMA_MODEL = OLLAMA_MODEL
 
-try:
-    llm_provider = get_llm_provider(ACTIVE_PROVIDER_NAME, ACTIVE_OLLAMA_MODEL)
-    orchestrator = AgentOrchestrator(llm_provider)
-except Exception as e:
-    print(f"WARNING: Failed to initialize LLM provider on start: {e}")
-    orchestrator = None
-
 rag_service = PolicyRAGService()
 
-import threading
+import threading    # the setup of the rag pipeline in exc in deff thread
 def run_startup_indexing():
     try:
         print("Pre-indexing RAG documents on startup (background)...")
@@ -44,6 +37,13 @@ def run_startup_indexing():
         print(f"WARNING: Startup RAG indexing failed: {e}")
 
 threading.Thread(target=run_startup_indexing, daemon=True).start()
+
+try:
+    llm_provider = get_llm_provider(ACTIVE_PROVIDER_NAME, ACTIVE_OLLAMA_MODEL)
+    orchestrator = AgentOrchestrator(llm_provider, rag_service=rag_service)
+except Exception as e:
+    print(f"WARNING: Failed to initialize LLM provider on start: {e}")
+    orchestrator = None 
 
 # Pydantic Schemas
 class ChatRequest(BaseModel):
@@ -61,7 +61,7 @@ async def chat_endpoint(request: ChatRequest):
         # Try initializing again if it failed on startup
         try:
             llm_provider = get_llm_provider(ACTIVE_PROVIDER_NAME, ACTIVE_OLLAMA_MODEL)
-            orchestrator = AgentOrchestrator(llm_provider)
+            orchestrator = AgentOrchestrator(llm_provider, rag_service=rag_service)
         except Exception as e:
             raise HTTPException(status_code=500, detail=f"LLM Provider not initialized: {e}")
             
@@ -152,7 +152,7 @@ async def settings_endpoint(request: SettingsRequest):
     # Reinitialize orchestrator
     try:
         provider = get_llm_provider(ACTIVE_PROVIDER_NAME, ACTIVE_OLLAMA_MODEL)
-        orchestrator = AgentOrchestrator(provider)
+        orchestrator = AgentOrchestrator(provider, rag_service=rag_service)
         return {
             "success": True,
             "message": f"LLM provider successfully switched to {ACTIVE_PROVIDER_NAME}.",

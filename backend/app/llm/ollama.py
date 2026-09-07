@@ -20,7 +20,7 @@ class OllamaProvider(BaseLLMProvider):
         )
         
         try:
-            with urllib.request.urlopen(req, timeout=180) as response:
+            with urllib.request.urlopen(req, timeout=300) as response:
                 res_body = response.read().decode("utf-8")
                 # Ollama responses can be stream or full. We use stream=False.
                 return json.loads(res_body)
@@ -35,7 +35,8 @@ class OllamaProvider(BaseLLMProvider):
             "prompt": prompt,
             "stream": False,
             "options": {
-                "temperature": temperature
+                "temperature": temperature,
+                "num_ctx": 8192
             }
         }
         if system_instruction:
@@ -50,7 +51,8 @@ class OllamaProvider(BaseLLMProvider):
             "messages": messages,
             "stream": False,
             "options": {
-                "temperature": temperature
+                "temperature": temperature,
+                "num_ctx": 8192
             }
         }
         res = self._call_api("/api/chat", payload)
@@ -77,7 +79,8 @@ class OllamaProvider(BaseLLMProvider):
             "format": "json",
             "stream": False,
             "options": {
-                "temperature": temperature
+                "temperature": temperature,
+                "num_ctx": 8192
             }
         }
         if system_instruction:

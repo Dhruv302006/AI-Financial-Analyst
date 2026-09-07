@@ -90,3 +90,8 @@ if __name__ == "__main__":
         print(res[0])
     else:
         print(f"Test file {test_path} not found.")
+
+# Whenever the code sees a line starting with ##  (H2) or ###  (H3), 
+# it treats that as the starting point of a new chunk. It puts that header
+#  into the chunk, gathers all the regular text below it,
+#  and only stops when it hits the next H2 or H3.

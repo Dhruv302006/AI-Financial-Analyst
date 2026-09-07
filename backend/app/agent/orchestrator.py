@@ -60,11 +60,11 @@ Never display your internal Thought process or ReAct loops in the final text. Pr
 """
 
 class AgentOrchestrator:
-    def __init__(self, llm_provider: BaseLLMProvider):
+    def __init__(self, llm_provider: BaseLLMProvider, rag_service: Optional[PolicyRAGService] = None):
         self.llm = llm_provider
         self.db = DatabaseService()
         self.ml = MLAnalyticsService()
-        self.rag = PolicyRAGService()
+        self.rag = rag_service if rag_service is not None else PolicyRAGService()
         
     def _get_tools_descriptions(self) -> str:
         descriptions = []
